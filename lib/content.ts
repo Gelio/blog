@@ -35,6 +35,11 @@ const toArticle = (metadata: IndexedArticleMetadata): Article => ({
   date: metadata.date.slice(0, 10),
 });
 
+export interface ArticleWithSource extends Article {
+  /** Relative to the root of the repository */
+  filePath: string;
+}
+
 export const getArticles = cache(async (): Promise<Article[]> => {
   const articles = await readIndex(
     "all-articles.json",
@@ -45,9 +50,7 @@ export const getArticles = cache(async (): Promise<Article[]> => {
 });
 
 export const getArticle = cache(
-  async (
-    slug: string,
-  ): Promise<(Article & { filePath: string }) | undefined> => {
+  async (slug: string): Promise<ArticleWithSource | undefined> => {
     const articlesBySlug = await readIndex(
       "slug-reverse-mapping.json",
       z.record(
@@ -66,15 +69,31 @@ export const getArticle = cache(
   },
 );
 
-export const getTopics = cache(() =>
+const getTopicNames = cache(() =>
   readIndex("topics.json", z.array(z.string())),
+);
+
+export interface TopicSummary {
+  name: string;
+  description: string;
+  articleCount: number;
+}
+
+export const getTopics = cache(async (): Promise<TopicSummary[]> =>
+  Promise.all(
+    (await getTopicNames()).map(async (name) => {
+      const { description, articles } = (await getTopic(name))!;
+
+      return { name, description, articleCount: articles.length };
+    }),
+  ),
 );
 
 export const getTopic = cache(
   async (
     name: string,
   ): Promise<{ description: string; articles: Article[] } | undefined> => {
-    if (!(await getTopics()).includes(name)) {
+    if (!(await getTopicNames()).includes(name)) {
       return undefined;
     }
 

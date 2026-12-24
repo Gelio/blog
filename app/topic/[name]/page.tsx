@@ -6,7 +6,7 @@ import { getTopic, getTopics } from "../../../lib/content.ts";
 export const dynamicParams = false;
 
 export const generateStaticParams = async () =>
-  (await getTopics()).map((name) => ({ name }));
+  (await getTopics()).map(({ name }) => ({ name }));
 
 const resolveTopic = async (params: PageProps<"/topic/[name]">["params"]) => {
   const name = decodeURIComponent((await params).name);

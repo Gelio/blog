@@ -1,73 +1,42 @@
-import styles from "./Header.module.css";
-import Image from "next/image";
 import Link from "next/link";
 import { githubProfileLink } from "../../consts.ts";
 import { aboutPagePath } from "../AboutPage/route.ts";
 import { homePagePath } from "../HomePage/route.ts";
 import { topicsPagePath } from "../TopicsPage/route.ts";
+import styles from "./Header.module.css";
+import { GitHubIcon, RSSIcon } from "./icons.tsx";
+import { NavLink } from "./NavLink.tsx";
+import { ThemeToggle } from "./ThemeToggle.tsx";
 
-export const Header = () => {
-  return (
-    <header
-      className={`responsive-container responsive-container-inline-padding ${styles.header}`}
-    >
-      <nav className={styles["header-links"]}>
-        <Link
-          className={`decoration-on-hover ${styles["header-link"]} ${styles["header-title-link"]}`}
-          href={homePagePath}
-        >
+export const Header = () => (
+  <header className={styles.header}>
+    <div className={`container ${styles.content}`}>
+      <nav className={styles.nav} aria-label="Main">
+        <Link className={styles.title} href={homePagePath}>
           Greg Rozdzialik
         </Link>
-
-        <div className={styles.sublinks}>
-          <Link
-            className={`decoration-on-hover ${styles["header-link"]}`}
-            href={topicsPagePath}
-          >
-            Topics
-          </Link>
-
-          <Link
-            className={`decoration-on-hover ${styles["header-link"]}`}
-            href={aboutPagePath}
-          >
-            About
-          </Link>
-        </div>
+        <NavLink className={styles.link} href={topicsPagePath}>
+          Topics
+        </NavLink>
+        <NavLink className={styles.link} href={aboutPagePath}>
+          About
+        </NavLink>
       </nav>
 
-      <div className={styles.sublinks}>
-        <a
-          className={styles["icon-link"]}
-          href="/rss.xml"
-          target="_blank"
-          rel="noopener"
-          aria-label="RSS feed for the blog"
-        >
+      <div className={styles.icons}>
+        {/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- not a page */}
+        <a className={styles.icon} href="/rss.xml" aria-label="RSS feed">
           <RSSIcon />
         </a>
         <a
-          className={styles["icon-link"]}
+          className={styles.icon}
           href={githubProfileLink}
-          target="_blank"
-          rel="noopener"
           aria-label="My GitHub profile"
         >
           <GitHubIcon />
         </a>
+        <ThemeToggle className={styles.icon!} />
       </div>
-    </header>
-  );
-};
-
-const GitHubIcon = () => {
-  return (
-    <Image alt="GitHub logo" src="/images/github.svg" width={24} height={24} />
-  );
-};
-
-const RSSIcon = () => {
-  return (
-    <Image alt="RSS feed icon" src="/images/rss.svg" width={24} height={24} />
-  );
-};
+    </div>
+  </header>
+);

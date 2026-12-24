@@ -65,7 +65,9 @@ test("about page introduces the author", async ({ page }) => {
   await page.goto(pages.about);
 
   await expect(page.getByText("Grzegorz Rozdzialik").first()).toBeVisible();
-  await expect(page.getByText("Staff Software Engineer")).toBeVisible();
+  await expect(
+    page.getByText("Staff Software Engineer working at CodeRabbit"),
+  ).toBeVisible();
 
   const photo = page.getByRole("img", { name: /picture of me/i });
   await photo.scrollIntoViewIfNeeded();

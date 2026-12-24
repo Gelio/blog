@@ -1,63 +1,82 @@
+import type { MDXComponents } from "mdx/types";
+import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import type { MDXComponents } from "mdx/types";
 import type {
   AnchorHTMLAttributes,
   HTMLAttributes,
-  HTMLProps,
-  ReactNode,
+  ImgHTMLAttributes,
 } from "react";
-import type { Route } from "next";
 import styles from "./components.module.css";
+import { CopyCodeButton } from "./CopyCodeButton.tsx";
 
-// MDX components
-// @see https://nextjs.org/docs/pages/guides/mdx#add-an-mdx-componentstsx-file
+const MDXLink = ({
+  href,
+  children,
+  ...props
+}: AnchorHTMLAttributes<HTMLAnchorElement>) => {
+  if (!href) {
+    throw new Error("Link does not have a href");
+  }
 
-const MDXLink = (props: AnchorHTMLAttributes<HTMLAnchorElement>) =>
-  props.href ? (
-    <Link {...props} href={props.href as Route} />
+  return href.startsWith("/") ? (
+    <Link {...props} href={href as Route}>
+      {children}
+    </Link>
   ) : (
-    (() => {
-      throw new Error("Link does not have a href");
-    })()
+    <a {...props} href={href}>
+      {children}
+    </a>
   );
+};
 
-const MDXImage = ({ src, alt, width, height }: HTMLProps<HTMLImageElement>) => (
+const MDXImage = ({
+  src,
+  alt,
+  width,
+  height,
+}: ImgHTMLAttributes<HTMLImageElement>) => (
   <Image
-    className={styles["responsive-image"]}
+    className={styles.image}
     // NOTE: `rehypeImageSize` ensures that these exist
-    src={src!}
+    src={src as string}
     width={Number(width)}
     height={Number(height)}
     alt={alt ?? ""}
+    sizes="(min-width: 752px) 720px, 100vw"
   />
 );
 
-const BlockQuote = ({ children }: { children: ReactNode }) => {
-  return <blockquote className={styles.blockquote}>{children}</blockquote>;
-};
-
-const Pre = (props: HTMLAttributes<HTMLPreElement>) => (
-  <pre {...props} className={`${props.className ?? ""} ${styles.pre}`} />
+const Pre = ({ className = "", ...props }: HTMLAttributes<HTMLPreElement>) => (
+  <div className={styles["code-block"]}>
+    <pre {...props} className={`${className} ${styles.pre}`} />
+    <CopyCodeButton className={styles["copy-button"]} />
+  </div>
 );
 
-const ListItem = ({ children }: { children: ReactNode }) => {
-  return <li className={styles["list-item"]}>{children}</li>;
+const createHeading = (Heading: "h2" | "h3") => {
+  const MDXHeading = ({ id, children }: HTMLAttributes<HTMLHeadingElement>) => (
+    <div className={styles.heading}>
+      <Heading id={id}>{children}</Heading>
+      {/* NOTE: outside of the heading, so it is not a part of its name */}
+      <a href={`#${id}`} aria-labelledby={id}>
+        <span aria-hidden>#</span>
+      </a>
+    </div>
+  );
+
+  return MDXHeading;
 };
 
 export const baseMDXComponents = {
   a: MDXLink,
   img: MDXImage,
-  h2: ({ children }: { children: ReactNode }) => (
-    <h2 className={styles.h2}>{children}</h2>
-  ),
-  h3: ({ children }: { children: ReactNode }) => (
-    <h3 className={styles.h3}>{children}</h3>
-  ),
-  blockquote: BlockQuote,
-  code: (props: HTMLAttributes<HTMLElement>) => (
-    <code {...props} className={styles.code} />
-  ),
+  h2: createHeading("h2"),
+  h3: createHeading("h3"),
   pre: Pre,
-  li: ListItem,
+  code: (props) => <code {...props} className={styles.code} />,
+  blockquote: (props) => (
+    <blockquote {...props} className={styles.blockquote} />
+  ),
+  li: (props) => <li {...props} className={styles["list-item"]} />,
 } satisfies MDXComponents;

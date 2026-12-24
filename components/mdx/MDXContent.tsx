@@ -2,28 +2,49 @@ import { evaluate } from "@mdx-js/mdx";
 import rehypeShiki, { type RehypeShikiOptions } from "@shikijs/rehype";
 import type { MDXComponents } from "mdx/types";
 import * as runtime from "react/jsx-runtime";
+import rehypeSlug from "rehype-slug";
+import {
+  rehypeCollectHeadings,
+  type Heading,
+} from "../../lib/rehype-collect-headings.ts";
 import { rehypeImageSize } from "../../lib/rehype-image-size.ts";
 import { baseMDXComponents } from "./components.tsx";
 
 const shikiOptions: RehypeShikiOptions = {
-  theme: "gruvbox-dark-medium",
+  themes: {
+    light: "github-light-high-contrast",
+    dark: "github-dark-default",
+  },
+  defaultColor: "light-dark()",
   // NOTE: load only the languages that are used
   langs: [],
   lazy: true,
   defaultLanguage: "text",
 };
 
+/** @param source must not contain the frontmatter */
+export const compileMDX = async (source: string) => {
+  const headings: Heading[] = [];
+  const { default: Content } = await evaluate(source, {
+    ...runtime,
+    rehypePlugins: [
+      rehypeSlug,
+      [rehypeCollectHeadings, { headings }],
+      [rehypeShiki, shikiOptions],
+      rehypeImageSize,
+    ],
+  });
+
+  return { Content, headings };
+};
+
 interface MDXContentProps {
-  /** Must not contain the frontmatter */
   source: string;
   components?: MDXComponents;
 }
 
 export const MDXContent = async ({ source, components }: MDXContentProps) => {
-  const { default: Content } = await evaluate(source, {
-    ...runtime,
-    rehypePlugins: [[rehypeShiki, shikiOptions], rehypeImageSize],
-  });
+  const { Content } = await compileMDX(source);
 
   return <Content components={{ ...baseMDXComponents, ...components }} />;
 };

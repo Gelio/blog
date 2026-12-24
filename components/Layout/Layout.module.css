@@ -1,12 +1,20 @@
 .layout-container {
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
 
-.main-container {
+.skip-link {
+  padding: var(--spacing) calc(var(--spacing) * 2);
+}
+
+.main {
   /* NOTE: places the footer at the bottom of the screen even if the content is
-     shorter than 100vh */
+     shorter than the screen */
   flex-grow: 1;
-  margin-block-end: calc(20 * var(--spacing));
+  padding-block: calc(var(--spacing) * 5) calc(var(--spacing) * 10);
+
+  &:focus {
+    outline: none;
+  }
 }

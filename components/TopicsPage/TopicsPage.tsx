@@ -3,28 +3,22 @@ import { getTopics } from "../../lib/content.ts";
 import { getTopicPagePath } from "../TopicPage/route.ts";
 import styles from "./TopicsPage.module.css";
 
-export const TopicsPage = async () => {
-  const topics = await getTopics();
+export const TopicsPage = async () => (
+  <div className="container">
+    <h1>Topics I write about</h1>
 
-  return (
-    <>
-      <div className="responsive-container responsive-container-inline-padding page-content">
-        <h1 className="heading">Topics I write about</h1>
-      </div>
-
-      <div
-        className={`responsive-container responsive-container-inline-padding ${styles.topics}`}
-      >
-        {topics.map((topic) => (
-          <Link
-            className={`decoration-on-hover ${styles["topic-link"]}`}
-            href={getTopicPagePath(topic)}
-            key={topic}
-          >
-            {topic}
-          </Link>
-        ))}
-      </div>
-    </>
-  );
-};
+    <ul className={styles.topics}>
+      {(await getTopics()).map(({ name, description, articleCount }) => (
+        <li key={name} className={styles.topic}>
+          <h2 className={styles.name}>
+            <Link href={getTopicPagePath(name)}>{name}</Link>
+          </h2>
+          <span className={styles.count}>
+            {articleCount} {articleCount === 1 ? "article" : "articles"}
+          </span>
+          <p className={styles.description}>{description}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+);

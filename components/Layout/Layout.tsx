@@ -1,12 +1,17 @@
-import type { PropsWithChildren } from "react";
-import styles from "./Layout.module.css";
+import type { ReactNode } from "react";
 import { Footer } from "./Footer.tsx";
 import { Header } from "./Header.tsx";
+import styles from "./Layout.module.css";
 
-export const Layout = ({ children }: PropsWithChildren<unknown>) => (
+export const Layout = ({ children }: { children: ReactNode }) => (
   <div className={styles["layout-container"]}>
+    <a className={`visually-hidden ${styles["skip-link"]}`} href="#content">
+      Skip to content
+    </a>
     <Header />
-    <main className={styles["main-container"]}>{children}</main>
+    <main className={styles.main} id="content" tabIndex={-1}>
+      {children}
+    </main>
     <Footer />
   </div>
 );

@@ -1,11 +1,9 @@
 .container {
   display: flex;
-  column-gap: calc(var(--spacing) * 4);
-  row-gap: calc(var(--spacing) * 2);
   flex-wrap: wrap;
-}
-
-.item {
-  color: var(--color-text-desaturated);
-  font-size: calc(1rem);
+  align-items: center;
+  gap: var(--spacing) calc(var(--spacing) * 2.5);
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
 }

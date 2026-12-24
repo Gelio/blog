@@ -1,0 +1,39 @@
+.article {
+  position: relative;
+}
+
+.header {
+  margin-block-end: calc(var(--spacing) * 5);
+}
+
+.aside {
+  margin-block-end: calc(var(--spacing) * 5);
+  padding: calc(var(--spacing) * 2.5);
+  border-radius: calc(var(--spacing) * 1.5);
+  background-color: var(--color-surface);
+}
+
+/* NOTE: enough space for the table of contents next to the centered article */
+@media (min-width: 1320px) {
+  .aside {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(100% + var(--spacing) * 5);
+    width: 240px;
+    margin: 0;
+    padding: 0;
+    background: none;
+
+    & > nav {
+      position: sticky;
+      inset-block-start: calc(var(--spacing) * 4);
+      max-height: calc(100dvh - var(--spacing) * 8);
+      overflow-y: auto;
+    }
+  }
+}
+
+.edit {
+  margin-block: calc(var(--spacing) * 8) calc(var(--spacing) * 3);
+  color: var(--color-text-muted);
+}
