@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import grayMatter from "gray-matter";
+import { parse } from "yaml";
 
 /**
  * Reads the content directly, independently of the content-processing code, so
@@ -22,15 +22,19 @@ export const articles: ExpectedArticle[] = readdirSync(
 )
   .filter((filePath) => filePath.endsWith(".mdx"))
   .map((filePath) => {
-    const { data } = grayMatter(
-      readFileSync(path.join(contentDirectory, "articles", filePath), "utf-8"),
+    const source = readFileSync(
+      path.join(contentDirectory, "articles", filePath),
+      "utf-8",
     );
+    const { slug, title, date, tags } = parse(
+      source.split(/^---$/m)[1]!,
+    ) as Record<"slug" | "title" | "date" | "tags", string>;
 
     return {
-      slug: data.slug as string,
-      title: data.title as string,
-      date: (data.date as Date).toISOString().slice(0, 10),
-      tags: (data.tags as string).split(",").map((tag) => tag.trim()),
+      slug,
+      title,
+      date,
+      tags: tags.split(",").map((tag) => tag.trim()),
     };
   })
   .sort((a, b) => b.date.localeCompare(a.date));

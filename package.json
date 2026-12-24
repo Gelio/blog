@@ -8,42 +8,38 @@
   "scripts": {
     "dev": "node scripts/dev.ts",
     "process-content": "npm run create-indexes && npm run copy-static-content",
-    "create-indexes": "node content-processing/create-indexes.ts",
+    "create-indexes": "node packages/content/src/cli.ts",
     "copy-static-content": "node scripts/copy-static-content.ts",
     "build": "npm run process-content && npm run build:next",
     "build:next": "next build",
     "build:e2e": "NEXT_PUBLIC_MATOMO_SITE_ID=1 MATOMO_ORIGIN=http://localhost:3221 npm run build",
     "start": "next start",
     "lint": "oxlint --type-aware --deny-warnings",
-    "tsc": "next typegen && tsc",
+    "tsc": "next typegen && tsc && npm run tsc --workspaces",
     "fmt": "prettier --write --ignore-path .gitignore .",
     "fmt.check": "prettier --check --ignore-path .gitignore .",
-    "test": "vitest run",
+    "test": "vitest run && npm test --workspaces",
     "test:e2e": "playwright test"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
     "@fontsource/schibsted-grotesk": "^5.3.1",
+    "@gregroz/content": "*",
     "@mdx-js/mdx": "^3.1.1",
     "@shikijs/rehype": "^4.8.2",
-    "fp-ts": "^2.16.11",
-    "glob": "^15.0.10",
-    "gray-matter": "^4.0.3",
     "hast-util-to-string": "^3.0.1",
     "image-size": "^2.4.0",
     "mdast-util-to-string": "^4.0.0",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "reading-time": "^1.5.0",
     "rehype-slug": "^6.0.0",
     "remark": "^15.0.1",
-    "rimraf": "^6.1.6",
+    "remark-frontmatter": "^5.0.0",
     "server-only": "^0.0.1",
     "shiki": "^4.8.2",
-    "unist-util-visit": "^5.2.0",
-    "zod": "^4.1.12"
+    "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -58,7 +54,11 @@
     "oxlint-tsgolint": "^7.1.2000",
     "prettier": "^3.10.3",
     "typescript": "7.1.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
   },
-  "type": "module"
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ]
 }

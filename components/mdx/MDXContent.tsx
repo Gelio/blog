@@ -3,6 +3,7 @@ import rehypeShiki, { type RehypeShikiOptions } from "@shikijs/rehype";
 import type { MDXComponents } from "mdx/types";
 import * as runtime from "react/jsx-runtime";
 import rehypeSlug from "rehype-slug";
+import remarkFrontmatter from "remark-frontmatter";
 import {
   rehypeCollectHeadings,
   type Heading,
@@ -22,11 +23,12 @@ const shikiOptions: RehypeShikiOptions = {
   defaultLanguage: "text",
 };
 
-/** @param source must not contain the frontmatter */
 export const compileMDX = async (source: string) => {
   const headings: Heading[] = [];
   const { default: Content } = await evaluate(source, {
     ...runtime,
+    // NOTE: ignores the frontmatter
+    remarkPlugins: [remarkFrontmatter],
     rehypePlugins: [
       rehypeSlug,
       [rehypeCollectHeadings, { headings }],

@@ -8,11 +8,11 @@ import { getSiteURL, rssAlternate, siteName } from "../../../lib/site.ts";
 
 export const dynamicParams = false;
 
-export const generateStaticParams = async () =>
-  (await getArticles()).map(({ slug }) => ({ slug }));
+export const generateStaticParams = () =>
+  getArticles().map(({ slug }) => ({ slug }));
 
 const resolveArticle = async (params: PageProps<"/article/[slug]">["params"]) =>
-  (await getArticle((await params).slug)) ?? notFound();
+  getArticle((await params).slug) ?? notFound();
 
 export const generateMetadata = async ({
   params,
