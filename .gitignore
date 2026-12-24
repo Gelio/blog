@@ -42,3 +42,7 @@ yarn-error.log*
 # Playwright
 /test-results/
 /playwright-report/
+
+# Claude Code worktrees
+/.claude/worktrees/
+/next-env.d.ts

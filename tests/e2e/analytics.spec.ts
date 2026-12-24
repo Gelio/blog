@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { pages } from "./site";
+import { pages } from "./site.ts";
 
 test.skip(({ isMobile }) => isMobile);
 
@@ -37,8 +37,9 @@ test("tracks page views without cookies", async ({ page, context }) => {
   // left in the array
   const getCommands = () =>
     page.evaluate(() =>
-      (window as unknown as { _paq: unknown[][] })._paq.map((command) =>
-        command.filter((argument) => typeof argument !== "function"),
+      ((window as unknown as { _paq?: unknown[][] })._paq ?? []).map(
+        (command) =>
+          command.filter((argument) => typeof argument !== "function"),
       ),
     );
 

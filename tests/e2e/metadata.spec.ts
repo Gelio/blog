@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { XMLParser, XMLValidator } from "fast-xml-parser";
-import { articles, pages, withStableOrder } from "./site";
+import { articles, pages, withStableOrder } from "./site.ts";
 
 test.skip(({ isMobile }) => isMobile);
 

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { articles, pages, topics } from "./site";
+import { articles, pages, topics } from "./site.ts";
 
 test("home page lists all articles from the newest", async ({ page }) => {
   await page.goto(pages.home);

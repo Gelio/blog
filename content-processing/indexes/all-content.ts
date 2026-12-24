@@ -1,19 +1,19 @@
 import { taskEither } from "fp-ts";
-import { flow, pipe } from "fp-ts/function";
+import { flow, pipe } from "fp-ts/lib/function.js";
 import { z } from "zod";
 import type {
   ExtractLeftFromEither,
   ExtractResultFromTask,
-} from "../../lib/fp-ts";
-import type { ParsedArticleWithMetadata } from "../parse-articles";
-import { safeParseSchema } from "../utils";
-import { indexedArticleMetadataSchema } from "./schema";
+} from "../../lib/fp-ts.ts";
+import type { ParsedArticleWithMetadata } from "../parse-articles.ts";
+import { safeParseSchema } from "../utils.ts";
+import { indexedArticleMetadataSchema } from "./schema.ts";
 import {
   ensureParentDirectoryExists,
   getIndexFilePath,
   safeReadIndex,
   safeWriteIndex,
-} from "./utils";
+} from "./utils.ts";
 
 const allArticlesIndexName = "all-articles.json";
 

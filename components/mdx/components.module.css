@@ -12,10 +12,12 @@
 }
 
 .pre {
+  overflow-x: auto;
+  padding: calc(var(--spacing) * 2);
   box-shadow: var(--shadow-2) hsl(from var(--color-shadow) h s l / 40%);
 }
 
-.code {
+:not(pre) > .code {
   background-color: var(--color-text-on-dark-background);
   border: solid 1px var(--color-background-light);
   border-radius: var(--spacing);

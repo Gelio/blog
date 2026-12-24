@@ -1,40 +1,33 @@
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
-
-import { ArticleMeta } from "../ArticleMeta";
-import { getArticlePagePath } from "../ArticlePage/route";
+import type { Article } from "../../lib/content.ts";
+import { ArticleMeta } from "../ArticleMeta/ArticleMeta.tsx";
+import { getArticlePagePath } from "../ArticlePage/route.ts";
+import { MDXContent } from "../mdx/MDXContent.tsx";
 import styles from "./ArticleCard.module.css";
 
-interface ArticleCardProps extends ComponentProps<typeof ArticleMeta> {
-  className?: string;
-  title: string;
-  slug: string;
-  summary: ReactNode;
+interface ArticleCardProps {
+  article: Article;
 }
 
-export const ArticleCard = ({
-  title,
-  slug,
-  summary,
-  className,
-  tagNames,
-  readingTimeMin,
-  createdDate,
-}: ArticleCardProps) => (
-  <article className={`${styles["article-card"]} ${className}`}>
-    <h2 className={`${styles["article-title"]} article-title`}>{title}</h2>
+export const ArticleCard = ({ article }: ArticleCardProps) => (
+  <article className={styles["article-card"]}>
+    <h2 className={`${styles["article-title"]} article-title`}>
+      {article.title}
+    </h2>
 
     <ArticleMeta
-      readingTimeMin={readingTimeMin}
-      createdDate={createdDate}
-      tagNames={tagNames}
+      readingTimeMin={article.readingTimeMin}
+      createdDate={article.date}
+      tagNames={article.tags}
     />
 
-    <div>{summary}</div>
+    <div className={styles.summary}>
+      <MDXContent source={article.summary} />
+    </div>
 
     <Link
-      href={getArticlePagePath(slug)}
-      aria-label={`Read the article "${title}"`}
+      href={getArticlePagePath(article.slug)}
+      aria-label={`Read the article "${article.title}"`}
       className={styles["read-more-link"]}
     >
       Read more

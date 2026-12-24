@@ -1,60 +1,23 @@
-import { either } from "fp-ts";
-import { pipe } from "fp-ts/function";
-import type { ReadAllArticlesIndexError } from "../../content-processing/indexes";
-import { HeadDocumentTitle, HeadMetaDescription } from "../../seo";
-
-import {
-  type IndexedArticleMetadataWithSerializedSummary,
-  IndexedArticleCard,
-} from "../ArticleCard";
-import {
-  DevOnlyErrorDetails,
-  ErrorAlert,
-  ErrorAlertContainer,
-} from "../ErrorAlert";
-import { Layout } from "../Layout";
+import { getArticles } from "../../lib/content.ts";
+import { ArticleCard } from "../ArticleCard/ArticleCard.tsx";
 import styles from "./HomePage.module.css";
 
-interface HomePageProps {
-  allArticlesResult: either.Either<
-    ReadAllArticlesIndexError,
-    readonly IndexedArticleMetadataWithSerializedSummary[]
-  >;
-}
+export const HomePage = async () => {
+  const articles = await getArticles();
 
-export const HomePage = ({ allArticlesResult }: HomePageProps) => {
   return (
-    <Layout>
-      <HeadDocumentTitle>Greg Rozdzialik</HeadDocumentTitle>
-      <HeadMetaDescription>
-        A list of the most recent articles published on Greg&apos;s blog.
-      </HeadMetaDescription>
-
-      <main className="responsive-container responsive-container-inline-padding page-content">
+    <>
+      <div className="responsive-container responsive-container-inline-padding page-content">
         <p>Hey, I&apos;m Greg, welcome to my blog!</p>
-      </main>
+      </div>
 
-      {pipe(
-        allArticlesResult,
-        either.match(
-          (error) => (
-            <ErrorAlertContainer>
-              <ErrorAlert>Could not read articles metadata.</ErrorAlert>
-              <DevOnlyErrorDetails error={error} />
-            </ErrorAlertContainer>
-          ),
-          (articles) => (
-            <div
-              className={`responsive-container responsive-container-inline-padding ${styles.cards}`}
-            >
-              {articles.map((article) => (
-                <IndexedArticleCard metadata={article} key={article.slug} />
-              ))}
-              {/* TODO: add pagination */}
-            </div>
-          ),
-        ),
-      )}
-    </Layout>
+      <div
+        className={`responsive-container responsive-container-inline-padding ${styles.cards}`}
+      >
+        {articles.map((article) => (
+          <ArticleCard article={article} key={article.slug} />
+        ))}
+      </div>
+    </>
   );
 };

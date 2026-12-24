@@ -2,11 +2,11 @@ import { glob } from "glob";
 import { readFile } from "fs/promises";
 import grayMatter from "gray-matter";
 import { date, either, ord, readonlyArray, task, taskEither } from "fp-ts";
-import { pipe } from "fp-ts/function";
+import { pipe } from "fp-ts/lib/function.js";
 import { z } from "zod";
 import readingTime from "reading-time";
-import { safeParseSchema } from "./utils";
-import { getRepositoryRootDirectoryPath } from "./indexes/utils";
+import { safeParseSchema } from "./utils.ts";
+import { getRepositoryRootDirectoryPath } from "./indexes/utils.ts";
 import path from "path";
 
 /** Relative to the root of the reposiotry */
@@ -56,12 +56,10 @@ export const parseArticleWithMetadata = pipe(
       readonlyArray.map((articleFilePath) =>
         pipe(
           parseArticleMetadata(articleFilePath),
-          taskEither.map(
-            (articleMetadata): ParsedArticleWithMetadata => ({
-              metadata: articleMetadata,
-              filePath: articleFilePath,
-            }),
-          ),
+          taskEither.map((articleMetadata): ParsedArticleWithMetadata => ({
+            metadata: articleMetadata,
+            filePath: articleFilePath,
+          })),
           taskEither.mapLeft((error) => [error]),
         ),
       ),

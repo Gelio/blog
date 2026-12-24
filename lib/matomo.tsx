@@ -1,7 +1,9 @@
-import { useRouter } from "next/router";
+"use client";
+
+import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { useEffect } from "react";
-import { matomoEncodedQueryParamName } from "../pages/api/tr/mat";
+import { matomoEncodedQueryParamName } from "./matomo-params.ts";
 
 declare global {
   /**
@@ -36,17 +38,7 @@ if (!siteId) {
   );
 }
 
-let matomoInitialized = false;
 const initializeMatomo = () => {
-  // NOTE: initialize Matomo only once.
-  // React 18 runs `useEffect` twice in development, which causes Matomo
-  // to be registered multiple times and log errors in the console.
-  // This small workaround gets rid of the errors by preventing double
-  // initialization.
-  if (matomoInitialized) {
-    return;
-  }
-
   const _paq = (window._paq = window._paq || []);
 
   // NOTE: disable cookies to avoid having to ask for consent before setting
@@ -59,36 +51,38 @@ const initializeMatomo = () => {
   _paq.push(["enableLinkTracking"]);
   _paq.push(["setTrackerUrl", trackerPathname]);
   _paq.push(["setSiteId", siteId]);
-  matomoInitialized = true;
 };
 
-const useMatomo = () => {
-  const router = useRouter();
+/**
+ * Stored outside of the component, because React runs effects twice in
+ * development, which would track the same page view multiple times.
+ */
+let lastTrackedPathname: string | undefined;
 
-  useEffect(() => {
+const trackPageView = (pathname: string) => {
+  if (pathname === lastTrackedPathname) {
+    return;
+  }
+
+  if (lastTrackedPathname === undefined) {
     initializeMatomo();
-    const onRouteChangeComplete = (url: string) => {
-      window._paq.push(["setCustomUrl", url]);
-      window._paq.push(["setDocumentTitle", document.title]);
-      window._paq.push(["trackPageView"]);
-    };
-
-    router.events.on("routeChangeComplete", onRouteChangeComplete);
-
-    return () =>
-      router.events.off("routeChangeComplete", onRouteChangeComplete);
-  }, [router.events]);
+  } else {
+    window._paq.push(["setCustomUrl", pathname]);
+    window._paq.push(["setDocumentTitle", document.title]);
+    window._paq.push(["trackPageView"]);
+  }
+  lastTrackedPathname = pathname;
 };
 
-export const MatomoTrackingScript = () => {
-  useMatomo();
+export const MatomoTracking = () => {
+  const pathname = usePathname();
+
+  useEffect(() => trackPageView(pathname), [pathname]);
 
   return (
     <Script
       id="mtm"
       src={scriptPathname}
-      defer
-      async
       onError={(error) => {
         console.log("Failed to load Matomo", error);
       }}

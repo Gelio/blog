@@ -1,16 +1,16 @@
 import { either, taskEither } from "fp-ts";
-import { flow, pipe } from "fp-ts/function";
+import { flow, pipe } from "fp-ts/lib/function.js";
 import { z } from "zod";
-import type { ParsedArticleWithMetadata } from "../parse-articles";
-import { safeParseSchema } from "../utils";
-import { indexedArticleMetadataSchema } from "./schema";
+import type { ParsedArticleWithMetadata } from "../parse-articles.ts";
+import { safeParseSchema } from "../utils.ts";
+import { indexedArticleMetadataSchema } from "./schema.ts";
 import {
   ensureParentDirectoryExists,
   getIndexFilePath,
   type IndexReadError,
   safeReadIndex,
   safeWriteIndex,
-} from "./utils";
+} from "./utils.ts";
 
 /** Keys are slugs */
 type DeserializedSlugReverseMapping = Record<string, ParsedArticleWithMetadata>;

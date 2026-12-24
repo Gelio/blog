@@ -37,3 +37,7 @@
     --shadow-size: var(--shadow-4);
   }
 }
+
+.summary p {
+  margin: 0;
+}
