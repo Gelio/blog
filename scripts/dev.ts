@@ -16,9 +16,12 @@ if (!processContent()) {
   process.exit(1);
 }
 
-const next = spawn("npx", ["next", "dev", ...process.argv.slice(2)], {
-  stdio: "inherit",
-});
+const next = spawn(
+  process.execPath,
+  // NOTE: `npx` would not pass the signals below to Next.js
+  ["node_modules/next/dist/bin/next", "dev", ...process.argv.slice(2)],
+  { stdio: "inherit" },
+);
 next.on("exit", (code) => process.exit(code ?? 0));
 for (const signal of ["SIGINT", "SIGTERM"] as const) {
   process.on(signal, () => next.kill(signal));
