@@ -5,14 +5,13 @@ import { getTopic, getTopics } from "../../../lib/content.ts";
 
 export const dynamicParams = false;
 
-export const generateStaticParams = async () =>
-  (await getTopics()).map(({ name }) => ({ name }));
+export const generateStaticParams = () =>
+  getTopics().map(({ name }) => ({ name }));
 
 const resolveTopic = async (params: PageProps<"/topic/[name]">["params"]) => {
   const name = decodeURIComponent((await params).name);
-  const topic = await getTopic(name);
 
-  return topic ? { name, ...topic } : notFound();
+  return getTopic(name) ?? notFound();
 };
 
 export const generateMetadata = async ({

@@ -1,0 +1,19 @@
+{
+  "name": "@gregroz/content",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "tsc": "tsc"
+  },
+  "dependencies": {
+    "@effect/platform-node-shared": "^4.2.2",
+    "effect": "^4.2.2",
+    "reading-time": "^1.5.0",
+    "yaml": "^2.9.1"
+  }
+}

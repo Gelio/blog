@@ -5,7 +5,7 @@ import meImage from "../../public/images/me.jpg";
 import { ArticleCards } from "../ArticleCard/ArticleCards.tsx";
 import styles from "./HomePage.module.css";
 
-export const HomePage = async () => (
+export const HomePage = () => (
   <>
     <div className="container">
       <div className={styles.intro}>
@@ -27,6 +27,6 @@ export const HomePage = async () => (
       </div>
     </div>
 
-    <ArticleCards articles={await getArticles()} />
+    <ArticleCards articles={getArticles()} />
   </>
 );

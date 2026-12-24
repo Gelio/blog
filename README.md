@@ -8,9 +8,9 @@ The repository contains the content and code behind
 The blog is a [Next.js](https://nextjs.org/) application. The content is written
 in [MDX](https://mdxjs.com/) in [the content directory](./content).
 
-The content is first indexed by [the content-indexer](./content-processing).
-This prepares the indexes that the Next.js application later uses to quickly
-serve the content.
+The [content package](./packages/content) first validates the content and stores
+its metadata in an SQLite database. All pages are then prerendered based on that
+database, so it is not needed when serving the blog.
 
 ## Development
 
@@ -21,11 +21,13 @@ npm install
 npm run dev
 ```
 
-Changing the content re-creates the indexes and refreshes the page.
+Requires the Node.js version from [`.node-version`](./.node-version).
+
+Changing the content updates the database and refreshes the page.
 
 ## Tests
 
-Content-processing tests run using [Vitest](https://vitest.dev/):
+Unit tests run using [Vitest](https://vitest.dev/):
 
 ```sh
 npm test

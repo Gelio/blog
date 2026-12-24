@@ -1,12 +1,7 @@
 import { readFile } from "node:fs/promises";
-import grayMatter from "gray-matter";
 import { ViewTransition } from "react";
 import { githubRepositoryLink } from "../../consts.ts";
-import {
-  type Article,
-  type ArticleWithSource,
-  getArticles,
-} from "../../lib/content.ts";
+import { type Article, getArticles } from "../../lib/content.ts";
 import { ArticleMeta } from "../ArticleMeta/ArticleMeta.tsx";
 import { baseMDXComponents } from "../mdx/components.tsx";
 import { compileMDX } from "../mdx/MDXContent.tsx";
@@ -19,13 +14,10 @@ import { TableOfContents } from "./TableOfContents.tsx";
 /** Short articles are easy to skim without a table of contents */
 const minHeadingsForTableOfContents = 3;
 
-export const ArticlePage = async ({
-  article,
-}: {
-  article: ArticleWithSource;
-}) => {
-  const { content } = grayMatter(await readFile(article.filePath, "utf-8"));
-  const { Content, headings } = await compileMDX(content);
+export const ArticlePage = async ({ article }: { article: Article }) => {
+  const { Content, headings } = await compileMDX(
+    await readFile(article.filePath, "utf-8"),
+  );
 
   return (
     <div className={`container ${styles.layout}`}>
@@ -53,15 +45,15 @@ export const ArticlePage = async ({
         </a>
       </p>
 
-      <AdjacentArticles {...await getAdjacentArticles(article)} />
+      <AdjacentArticles {...getAdjacentArticles(article)} />
     </div>
   );
 };
 
-const getAdjacentArticles = async (
+const getAdjacentArticles = (
   article: Article,
-): Promise<{ newer: Article | undefined; older: Article | undefined }> => {
-  const articles = await getArticles();
+): { newer: Article | undefined; older: Article | undefined } => {
+  const articles = getArticles();
   const index = articles.findIndex(({ slug }) => slug === article.slug);
 
   return { newer: articles[index - 1], older: articles[index + 1] };
