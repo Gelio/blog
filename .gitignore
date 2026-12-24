@@ -38,3 +38,7 @@ yarn-error.log*
 /public/static-content/
 # The RSS feed is generated dynamically
 /public/rss.xml
+
+# Playwright
+/test-results/
+/playwright-report/
