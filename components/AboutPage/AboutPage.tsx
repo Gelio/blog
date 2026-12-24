@@ -1,27 +1,18 @@
 import Image from "next/image";
+import { employer, githubProfileLink } from "../../consts.ts";
 import meImage from "../../public/images/me.jpg";
 import styles from "./AboutPage.module.css";
 
 export const AboutPage = () => {
   return (
-    <div
-      className={`${styles.content} page-content responsive-container responsive-container-inline-padding`}
-    >
+    <div className={`${styles.content} container`}>
       <div className={styles["left-column"]}>
-        <h2 className="heading">About me</h2>
+        <h1>About me</h1>
 
-        <p className={styles.about}>
+        <p>
           My name is Grzegorz Rozdzialik (pronounced “Rossgialik”), but I go by{" "}
-          <span className={styles.accent}>Greg</span>. I am a Staff Software
-          Engineer working at{" "}
-          <a
-            href="https://www.enterprisedb.com/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            EDB
-          </a>
-          .
+          <strong>Greg</strong>. I am a Staff Software Engineer working at{" "}
+          <a href={employer.url}>{employer.name}</a>.
         </p>
       </div>
 
@@ -30,27 +21,25 @@ export const AboutPage = () => {
           className={styles["hero-image"]}
           src={meImage}
           alt="A picture of me in Vienna"
+          sizes="(min-width: 800px) 360px, 100vw"
           placeholder="blur"
         />
       </div>
 
       <div className={styles["left-column"]}>
-        <p className={styles.about}>
+        <p>
           My primary interests are frontend-related, but recently I found myself
           pulled towards Rust more often.
         </p>
 
-        <p className={styles.about}>
+        <p>
           Outside of work, I enjoy weightlifting, reading books, and
           snowboarding.
         </p>
 
-        <p className={styles.about}>
+        <p>
           You can find more of my work on{" "}
-          <a href="https://github.com/Gelio" target="_blank" rel="noreferrer">
-            my GitHub profile
-          </a>
-          .
+          <a href={githubProfileLink}>my GitHub profile</a>.
         </p>
       </div>
     </div>

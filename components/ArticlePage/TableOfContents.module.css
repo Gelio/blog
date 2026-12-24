@@ -1,0 +1,30 @@
+.container {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.title {
+  margin-block: 0 var(--spacing);
+  font-size: 1rem;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & li[data-level="3"] {
+    padding-inline-start: calc(var(--spacing) * 2);
+  }
+
+  & a {
+    display: block;
+    padding-block: 5px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

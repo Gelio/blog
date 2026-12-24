@@ -1,5 +1,15 @@
 export const siteName = "Greg Rozdzialik";
 
+/**
+ * Pages that set `alternates` need to repeat it, because Next.js does not merge
+ * nested metadata.
+ */
+export const rssAlternate = {
+  "application/rss+xml": [
+    { title: "RSS Feed for gregroz.me", url: "/rss.xml" },
+  ],
+};
+
 type SiteEnvironment = Partial<
   Record<"VERCEL_ENV" | "VERCEL_URL", string | undefined>
 >;

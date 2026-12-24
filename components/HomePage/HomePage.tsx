@@ -1,23 +1,32 @@
+import Image from "next/image";
+import { employer } from "../../consts.ts";
 import { getArticles } from "../../lib/content.ts";
-import { ArticleCard } from "../ArticleCard/ArticleCard.tsx";
+import meImage from "../../public/images/me.jpg";
+import { ArticleCards } from "../ArticleCard/ArticleCards.tsx";
 import styles from "./HomePage.module.css";
 
-export const HomePage = async () => {
-  const articles = await getArticles();
-
-  return (
-    <>
-      <div className="responsive-container responsive-container-inline-padding page-content">
-        <p>Hey, I&apos;m Greg, welcome to my blog!</p>
+export const HomePage = async () => (
+  <>
+    <div className="container">
+      <div className={styles.intro}>
+        <div>
+          <h1>Hey, I&apos;m Greg</h1>
+          <p>
+            I&apos;m a Staff Software Engineer at{" "}
+            <a href={employer.url}>{employer.name}</a>. Welcome to my blog!
+          </p>
+        </div>
+        <Image
+          className={styles.photo}
+          src={meImage}
+          alt=""
+          sizes="160px"
+          placeholder="blur"
+          preload
+        />
       </div>
+    </div>
 
-      <div
-        className={`responsive-container responsive-container-inline-padding ${styles.cards}`}
-      >
-        {articles.map((article) => (
-          <ArticleCard article={article} key={article.slug} />
-        ))}
-      </div>
-    </>
-  );
-};
+    <ArticleCards articles={await getArticles()} />
+  </>
+);
