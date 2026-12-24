@@ -17,7 +17,10 @@
     "create-rss-feed": "tsx ./content-processing/create-rss-feed.ts",
     "copy-static-content": "rsync -avh --delete --exclude='**/*.mdx' content/articles/ public/static-content/",
     "fmt": "prettier --write --ignore-path .gitignore .",
-    "fmt.check": "prettier --check --ignore-path .gitignore ."
+    "fmt.check": "prettier --check --ignore-path .gitignore .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "build:e2e": "NEXT_PUBLIC_MATOMO_SITE_ID=1 MATOMO_ORIGIN=http://localhost:3221 npm run build"
   },
   "dependencies": {
     "@mdx-js/react": "^3.1.1",
@@ -36,9 +39,11 @@
     "zod": "^4.1.12"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/eslintrc": "^3.3.1",
     "@mdx-js/loader": "^3.1.1",
     "@next/mdx": "^15.5.4",
+    "@playwright/test": "^1.66.1",
     "@types/node": "22.18.10",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.1",
@@ -47,11 +52,13 @@
     "concurrently": "^9.2.1",
     "eslint": "9.37.0",
     "eslint-config-next": "15.5.4",
+    "fast-xml-parser": "^5.12.2",
     "glob": "^11.0.3",
     "next-remote-watch": "^2.0.0",
     "prettier": "^3.6.2",
     "remark-frontmatter": "^5.0.0",
     "tsx": "^4.20.6",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
   }
 }
