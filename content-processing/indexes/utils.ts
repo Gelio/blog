@@ -1,5 +1,5 @@
 import { either, io, taskEither } from "fp-ts";
-import { pipe } from "fp-ts/function";
+import { pipe } from "fp-ts/lib/function.js";
 import path from "path";
 import fs from "fs/promises";
 
@@ -109,11 +109,9 @@ export const safeReadIndex = (filePath: string) =>
   pipe(
     safeReadFile(filePath),
     taskEither.chainEitherKW(safeParseJSON),
-    taskEither.mapLeft(
-      (error): IndexReadError => ({
-        type: "index-read-error",
-        filePath,
-        error,
-      }),
-    ),
+    taskEither.mapLeft((error): IndexReadError => ({
+      type: "index-read-error",
+      filePath,
+      error,
+    })),
   );

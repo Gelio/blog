@@ -1,12 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  createContext,
-  useContext,
-  type AnchorHTMLAttributes,
-  type HTMLAttributes,
-  type HTMLProps,
-  type ReactNode,
+import type { MDXComponents } from "mdx/types";
+import type {
+  AnchorHTMLAttributes,
+  HTMLAttributes,
+  HTMLProps,
+  ReactNode,
 } from "react";
 import type { Route } from "next";
 import styles from "./components.module.css";
@@ -23,19 +22,14 @@ const MDXLink = (props: AnchorHTMLAttributes<HTMLAnchorElement>) =>
     })()
   );
 
-const MDXImage = (props: HTMLProps<HTMLImageElement>) => (
+const MDXImage = ({ src, alt, width, height }: HTMLProps<HTMLImageElement>) => (
   <Image
-    {...props}
     className={styles["responsive-image"]}
-    // NOTE: required to fix a TS error
-    src={props.src as string}
-    // NOTE: required to tell ESLint we do pass `alt`
-    alt={props.alt as string}
-    // NOTE: required to fix a TS error
-    width={props.width as number}
-    height={props.height as number}
-    // TODO: implement blur placeholders for all photos
-    placeholder="empty"
+    // NOTE: `rehypeImageSize` ensures that these exist
+    src={src!}
+    width={Number(width)}
+    height={Number(height)}
+    alt={alt ?? ""}
   />
 );
 
@@ -43,26 +37,9 @@ const BlockQuote = ({ children }: { children: ReactNode }) => {
   return <blockquote className={styles.blockquote}>{children}</blockquote>;
 };
 
-const InsideCodeBlockContext = createContext(false);
-
-const Pre = (props: HTMLAttributes<HTMLPreElement>) => {
-  return (
-    <InsideCodeBlockContext.Provider value={true}>
-      <pre {...props} className={`${props.className} ${styles.pre}`} />
-    </InsideCodeBlockContext.Provider>
-  );
-};
-
-const InlineCode = (props: HTMLAttributes<HTMLElement>) => {
-  const insideCodeBlock = useContext(InsideCodeBlockContext);
-
-  return (
-    <code
-      {...props}
-      className={`${props.className} ${insideCodeBlock ? undefined : styles.code}`}
-    />
-  );
-};
+const Pre = (props: HTMLAttributes<HTMLPreElement>) => (
+  <pre {...props} className={`${props.className ?? ""} ${styles.pre}`} />
+);
 
 const ListItem = ({ children }: { children: ReactNode }) => {
   return <li className={styles["list-item"]}>{children}</li>;
@@ -78,7 +55,9 @@ export const baseMDXComponents = {
     <h3 className={styles.h3}>{children}</h3>
   ),
   blockquote: BlockQuote,
-  code: InlineCode,
+  code: (props: HTMLAttributes<HTMLElement>) => (
+    <code {...props} className={styles.code} />
+  ),
   pre: Pre,
   li: ListItem,
-};
+} satisfies MDXComponents;

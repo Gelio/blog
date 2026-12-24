@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { articles, topics } from "./site";
+import { articles, topics } from "./site.ts";
 
 test.describe("public URLs", () => {
   // NOTE: these do not depend on the viewport
@@ -38,6 +38,18 @@ test.describe("public URLs", () => {
       expect(titles.sort()).toEqual(expectedTitles.sort());
     });
   }
+
+  test("content changes are only available in development", async ({
+    request,
+  }) => {
+    expect((await request.get("/api/content-changes")).status()).toBe(404);
+  });
+
+  test("redirects from the legacy locale prefix", async ({ page }) => {
+    await page.goto("/en/article/i3-hidpi");
+
+    await expect(page).toHaveURL("/article/i3-hidpi");
+  });
 
   for (const path of [
     "/this-page-does-not-exist",

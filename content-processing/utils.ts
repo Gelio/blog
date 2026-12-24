@@ -1,5 +1,5 @@
 import { either, ioOption, option } from "fp-ts";
-import { pipe } from "fp-ts/function";
+import { pipe } from "fp-ts/lib/function.js";
 import type { z } from "zod";
 
 // NOTE: the suggestion from the zod README to use z.ZodType or

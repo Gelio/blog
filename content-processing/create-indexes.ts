@@ -1,14 +1,14 @@
 import { either, task, taskEither } from "fp-ts";
-import { pipe } from "fp-ts/function";
+import { pipe } from "fp-ts/lib/function.js";
 import path from "path";
 import { rimraf } from "rimraf";
 import {
   createAllArticlesIndex,
   createSlugReverseMappingIndex,
   createTopicIndexes,
-} from "./indexes";
-import { getIndexesDirectoryPath } from "./indexes/utils";
-import { parseArticleWithMetadata } from "./parse-articles";
+} from "./indexes/index.ts";
+import { getIndexesDirectoryPath } from "./indexes/utils.ts";
+import { parseArticleWithMetadata } from "./parse-articles.ts";
 
 const clearIndexesDirectory: taskEither.TaskEither<Error, undefined> = pipe(
   taskEither.rightIO(getIndexesDirectoryPath),
@@ -49,6 +49,7 @@ const main = pipe(
       task.fromIO(() => {
         console.log("Error occurred");
         console.dir(error, { depth: null });
+        process.exitCode = 1;
       }),
     () =>
       task.fromIO(() => {
@@ -57,4 +58,4 @@ const main = pipe(
   ),
 );
 
-main();
+void main();

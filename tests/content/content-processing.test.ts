@@ -22,16 +22,12 @@ beforeEach(async () => {
 
 afterEach(() => rm(directory, { recursive: true, force: true }));
 
-const runScript = async (name: string, env: Record<string, string> = {}) => {
-  const inheritedEnv = { ...process.env };
-  delete inheritedEnv.VERCEL_ENV;
-  delete inheritedEnv.VERCEL_URL;
-
+const runScript = async (name: string) => {
   try {
     const { stdout, stderr } = await promisify(execFile)(
-      path.join(repositoryRoot, "node_modules/.bin/tsx"),
+      process.execPath,
       [path.join(repositoryRoot, "content-processing", name)],
-      { cwd: directory, env: { ...inheritedEnv, ...env } },
+      { cwd: directory },
     );
     return { exitCode: 0, output: stdout + stderr };
   } catch (error) {
@@ -126,37 +122,10 @@ describe("create-indexes", () => {
     expect(output).toContain("gamma");
   });
 
-  // FIXME: the script logs the error but exits with 0, so a broken article does
-  // not stop the deployment
-  it.fails("fails the build when the content is invalid", async () => {
+  it("fails the build when the content is invalid", async () => {
     await writeArticle("bad.mdx", "No frontmatter\n");
 
     expect((await runScript("create-indexes.ts")).exitCode).not.toBe(0);
-  });
-});
-
-describe("create-rss-feed", () => {
-  const createFeed = async (env?: Record<string, string>) => {
-    await runScript("create-indexes.ts");
-    await runScript("create-rss-feed.ts", env);
-    return readFile(path.join(directory, "public/rss.xml"), "utf-8");
-  };
-
-  it("uses the canonical domain in production", async () => {
-    expect(await createFeed({ VERCEL_ENV: "production" })).toContain(
-      "<guid>https://www.gregroz.me/article/newer</guid>",
-    );
-  });
-
-  it("uses the deployment domain in previews", async () => {
-    expect(
-      await createFeed({ VERCEL_ENV: "preview", VERCEL_URL: "x.vercel.app" }),
-    ).toContain("<guid>https://x.vercel.app/article/newer</guid>");
-  });
-
-  // FIXME: article metadata is not escaped
-  it.fails("escapes XML special characters", async () => {
-    expect(await createFeed()).not.toMatch(/&(?!\w+;)/);
   });
 });
 

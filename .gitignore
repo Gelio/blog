@@ -1,7 +1,7 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
+node_modules
 /.pnp
 .pnp.js
 
@@ -42,3 +42,7 @@ yarn-error.log*
 # Playwright
 /test-results/
 /playwright-report/
+
+# Claude Code worktrees
+/.claude/worktrees/
+/next-env.d.ts

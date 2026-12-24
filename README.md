@@ -18,16 +18,10 @@ Install the dependencies and start the development server:
 
 ```sh
 npm install
-npm run create-indexes
 npm run dev
 ```
 
-Modifying the content will not re-create the indexes or trigger live-reload
-automatically. If you want these features, run:
-
-```sh
-npm run dev:content
-```
+Changing the content re-creates the indexes and refreshes the page.
 
 ## Tests
 

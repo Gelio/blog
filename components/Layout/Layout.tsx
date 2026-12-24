@@ -1,7 +1,7 @@
 import type { PropsWithChildren } from "react";
 import styles from "./Layout.module.css";
-import { Footer } from "./Footer";
-import { Header } from "./Header";
+import { Footer } from "./Footer.tsx";
+import { Header } from "./Header.tsx";
 
 export const Layout = ({ children }: PropsWithChildren<unknown>) => (
   <div className={styles["layout-container"]}>

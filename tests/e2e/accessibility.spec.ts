@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { pages } from "./site";
+import { pages } from "./site.ts";
 
 /**
  * Violations that existed when the tests were introduced.
@@ -12,54 +12,25 @@ const knownViolations: Record<keyof typeof pages, string[]> = {
   home: [
     "color-contrast",
     "label-content-name-mismatch",
-    "landmark-main-is-top-level",
-    "landmark-no-duplicate-main",
-    "landmark-unique",
     "page-has-heading-one",
   ],
-  about: [
-    "color-contrast",
-    "landmark-main-is-top-level",
-    "landmark-no-duplicate-main",
-    "landmark-unique",
-    "page-has-heading-one",
-  ],
-  topics: [
-    "color-contrast",
-    "landmark-main-is-top-level",
-    "landmark-no-duplicate-main",
-    "landmark-unique",
-  ],
-  topic: [
-    "color-contrast",
-    "label-content-name-mismatch",
-    "landmark-main-is-top-level",
-    "landmark-no-duplicate-main",
-    "landmark-unique",
-  ],
-  articleWithImages: ["color-contrast", "scrollable-region-focusable"],
+  about: ["color-contrast", "page-has-heading-one"],
+  topics: ["color-contrast"],
+  topic: ["color-contrast", "label-content-name-mismatch"],
+  articleWithImages: ["color-contrast"],
   articleWithWrappedCode: ["color-contrast"],
-  notFound: ["landmark-one-main", "region"],
-};
-
-/** Violations that only occur on narrow screens, e.g. because code overflows */
-const knownMobileViolations: Partial<Record<keyof typeof pages, string[]>> = {
-  articleWithWrappedCode: ["scrollable-region-focusable"],
+  notFound: ["color-contrast"],
 };
 
 for (const [name, path] of Object.entries(pages)) {
-  test(`${name} page has no new accessibility violations`, async ({
-    page,
-    isMobile,
-  }) => {
+  test(`${name} page has no new accessibility violations`, async ({ page }) => {
     await page.goto(path);
 
     const { violations } = await new AxeBuilder({ page }).analyze();
 
     const pageName = name as keyof typeof pages;
-    expect(violations.map(({ id }) => id).sort()).toEqual([
-      ...knownViolations[pageName],
-      ...((isMobile && knownMobileViolations[pageName]) || []),
-    ]);
+    expect(violations.map(({ id }) => id).sort()).toEqual(
+      knownViolations[pageName],
+    );
   });
 }

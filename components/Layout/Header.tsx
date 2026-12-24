@@ -1,10 +1,10 @@
 import styles from "./Header.module.css";
 import Image from "next/image";
 import Link from "next/link";
-import { githubProfileLink } from "../../consts";
-import { aboutPagePath } from "../AboutPage/route";
-import { homePagePath } from "../HomePage/route";
-import { topicsPagePath } from "../TopicsPage/route";
+import { githubProfileLink } from "../../consts.ts";
+import { aboutPagePath } from "../AboutPage/route.ts";
+import { homePagePath } from "../HomePage/route.ts";
+import { topicsPagePath } from "../TopicsPage/route.ts";
 
 export const Header = () => {
   return (

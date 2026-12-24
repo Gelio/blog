@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-import { ArticleMeta } from "../ArticleMeta";
+import { ArticleMeta } from "../ArticleMeta/ArticleMeta.tsx";
 import styles from "./ArticleHeader.module.css";
 
 interface ArticleHeaderProps extends ComponentProps<typeof ArticleMeta> {

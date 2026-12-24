@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getTopicPagePath } from "../TopicPage";
+import { getTopicPagePath } from "../TopicPage/route.ts";
 import styles from "./Tags.module.css";
 
 interface TagsProps {

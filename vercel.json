@@ -1,9 +1,1 @@
-{
-  "buildCommand": "npm run build",
-  "headers": [
-    {
-      "source": "/rss.xml",
-      "headers": [{ "key": "Content-Type", "value": "application/rss+xml" }]
-    }
-  ]
-}
+{ "buildCommand": "npm run build" }
